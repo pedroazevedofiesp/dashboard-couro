@@ -1,0 +1,156 @@
+{
+  "_comentario": "Tudo o que muda de um setor para outro fica aqui. build_data.py lê este arquivo, monta os nomes dos CSVs a partir de slug/rotulo_arquivo e repassa o bloco inteiro para data.json (meta.config), de onde index.html/js/main.js tiram rótulos e textos.",
+  "setor": {
+    "nome": "Setor de Couro e Artefatos",
+    "titulo": "Painel do Setor de Couro e Artefatos",
+    "nome_curto": "couro e artefatos",
+    "slug": "couro_artefatos",
+    "rotulo_arquivo": "Couro_Artefatos",
+    "seletor": "lista",
+    "periodo_slider_padrao": {
+      "inicio": 2016,
+      "fim": 2026
+    },
+    "_preliminar": "true mostra \"Versão preliminar\" na faixa do topo; troque para false quando o painel for validado.",
+    "preliminar": true,
+    "ano_base_precos": 2024,
+    "descricao_meta": "Painel do setor de couro e artefatos (CNAE 15.1 e 15.2): produção, emprego, comércio exterior, mercado doméstico, crédito e cadeia produtiva."
+  },
+  "diagnostico": {
+    "chapeu": "Diagnóstico setorial · FIESP · 2026",
+    "titulo": "Planejamento estratégico setorial da cadeia produtiva do couro",
+    "linha_fina": "Avaliação da competitividade do setor de couro feita pela FIESP, com governança do Comitê Estratégico (FIESP) e do Comitê Técnico (SENAI-SP), como base para um plano de quatro anos.",
+    "pdf": "assets/docs/diagnostico-setorial-couro.pdf",
+    "pdf_info": "56 páginas, 3,7 MB",
+    "nota": "O diagnóstico trata só do couro curtido e acabado (curtumes, CNAE 15.10). Para comparar com ele, escolha o segmento \"Curtimento de couro\". Bolsas, malas e outros artefatos (15.2) não estão no diagnóstico. A série de produção do diagnóstico usa a PIA-Empresa (o que os curtumes produzem, R$ 7,9 bilhões em 2023); a seção Mercado doméstico usa a PIA-Produto, que soma o couro de qualquer empresa industrial, seja ou não curtume (R$ 11,4 bilhões em 2023). Valores em reais constantes podem variar um pouco com o ano-base e o deflator usados."
+  },
+  "_rotulos_hs": "Nomes resumidos dos códigos do Sistema Harmonizado usados no Comtrade (o nome do componente FIESP se repetia em vários códigos).",
+  "rotulos_hs": {
+    "4104": "Couros de bovinos e equídeos, curtidos ou crust (inclui wet-blue)",
+    "4105": "Peles de ovinos, curtidas ou crust",
+    "4106": "Peles de caprinos, suínos e outros animais, curtidas ou crust",
+    "4107": "Couros de bovinos e equídeos, preparados após o curtimento (acabados)",
+    "4112": "Couros de ovinos, preparados após o curtimento (acabados)",
+    "4113": "Couros de caprinos, suínos e outros animais, preparados após o curtimento (acabados)",
+    "4114": "Couros acamurçados, envernizados, revestidos ou metalizados",
+    "4115": "Couro reconstituído e aparas de couro",
+    "4201": "Artigos de seleiro e correeiro (selas, arreios, coleiras)",
+    "4205": "Outras obras de couro",
+    "420211": "Malas, maletas e pastas, de couro",
+    "420212": "Malas, maletas e pastas, de plástico ou têxtil",
+    "420219": "Malas, maletas e pastas, de outros materiais",
+    "420221": "Bolsas de mão, de couro",
+    "420222": "Bolsas de mão, de plástico ou têxtil",
+    "420229": "Bolsas de mão, de outros materiais",
+    "420231": "Carteiras e artigos de bolso, de couro",
+    "420232": "Carteiras e artigos de bolso, de plástico ou têxtil",
+    "420239": "Carteiras e artigos de bolso, de outros materiais",
+    "420291": "Mochilas, sacolas, estojos e similares, de couro",
+    "420292": "Mochilas, sacolas, estojos e similares, de plástico ou têxtil",
+    "420299": "Mochilas, sacolas, estojos e similares, de outros materiais",
+    "9605": "Conjuntos de viagem para toucador, costura ou limpeza"
+  },
+  "_divisoes": "Dados do IBGE que só existem por divisão CNAE (PIA do grupo, PIM-PF, IPP). Couro e artefatos não são divisão própria: os dados por divisão são da divisão 15, que também inclui os calçados (15.3 e 15.4).",
+  "divisoes": {
+    "15": {
+      "codigo": "15",
+      "cnae": "15",
+      "rotulo": "Couro e calçados",
+      "descricao": "Preparação de couros e fabricação de artefatos de couro, artigos para viagem e calçados",
+      "financeiro_arquivo": "Dados_Financeiros_Couro_Artefatos_15.csv",
+      "producao_arquivo": "Producao_Fisica_Mensal_Couro_Calcados_15.csv",
+      "producao_titulo": "Produção da divisão de couro e calçados",
+      "producao_descricao": "Índice de produção física da divisão 15 do IBGE (PIM-PF, \"3.15 Preparação de couros e fabricação de artefatos de couro, artigos para viagem e calçados\"). O IBGE não abre a PIM-PF por classe nem por grupo CNAE: o índice inclui os calçados, que são a maior parte da divisão, e é o mesmo para todos os segmentos deste painel.",
+      "ipp_coluna": "ipp_setor_indice_15",
+      "ipp_rotulo": "IPP da divisão de couro e calçados",
+      "divisao_energia": 15
+    }
+  },
+  "cnaes": [
+    {
+      "codigo": "1510",
+      "cnae": "15.10-6",
+      "rotulo": "Curtimento de couro",
+      "rotulo_exec": "Curtimento de couro",
+      "descricao": "Curtimento e outras preparações de couro",
+      "divisao": "15",
+      "comex_residual": false,
+      "nota_comex": "",
+      "cesta_ncm": "64 NCMs do algoritmo por produto da FIESP (setor Couro e calçados): couro curtido e semiacabado (wet blue e crust, posições 4104 a 4106), couro preparado ou acabado (4107, 4112 e 4113), camurça, envernizado e metalizado (4114), couro reconstituído e aparas (4115).",
+      "sem_comex": false
+    },
+    {
+      "codigo": "1521",
+      "cnae": "15.21-1",
+      "rotulo": "Bolsas, malas e artigos de viagem",
+      "rotulo_exec": "Bolsas, malas e artigos de viagem",
+      "descricao": "Fabricação de artigos para viagem, bolsas e semelhantes de qualquer material",
+      "divisao": "15",
+      "comex_residual": false,
+      "nota_comex": "",
+      "cesta_ncm": "12 NCMs do algoritmo por produto da FIESP (setor Couro e calçados): malas, maletas e pastas (4202.1), bolsas e mochilas (4202.2), estojos e outros artefatos (4202.9) e conjuntos de viagem (9605), de couro, plástico, tecido ou outro material. No comércio por município, que só abre até 4 dígitos, entram também as carteiras (4202.3), cerca de 6% da importação.",
+      "sem_comex": false
+    },
+    {
+      "codigo": "1529",
+      "cnae": "15.29-7",
+      "rotulo": "Outros artefatos de couro",
+      "rotulo_exec": "Outros artefatos de couro",
+      "descricao": "Fabricação de artefatos de couro não especificados anteriormente",
+      "divisao": "15",
+      "comex_residual": false,
+      "nota_comex": "",
+      "cesta_ncm": "8 NCMs: artigos de selaria (4201), carteiras e outros artigos de bolso (4202.3) e outras obras de couro (4205, e 4204 até 2011), do algoritmo por produto da FIESP (setor Couro e calçados).",
+      "sem_comex": false,
+      "nota_comex_municipio": "O Comex Stat só abre o comércio por município até 4 dígitos do produto, e as carteiras (4202.3), o maior item importado deste segmento, ficam juntas com bolsas e malas (4202). Veja o município em \"Artefatos - Total\" ou \"Bolsas, malas e artigos de viagem\"."
+    }
+  ],
+  "_agregados": "Recortes extras = soma dos CNAEs listados em componentes. build_data.py soma os dados de origem (RAIS, CAGED, Comex, Comtrade, BNDES, PIA 2024); as cestas de NCM dos componentes não podem se sobrepor, para não haver dupla contagem.",
+  "agregados": [
+    {
+      "codigo": "total",
+      "componentes": [
+        "1510",
+        "1521",
+        "1529"
+      ],
+      "cnae": "15.1 + 15.2",
+      "rotulo": "Couro e artefatos - Total",
+      "rotulo_exec": "Couro e artefatos - Total",
+      "rotulo_curto_codigo": "15.1+15.2",
+      "divisao": "15",
+      "divisao_inteira": false,
+      "descricao": "Soma das 3 classes dos grupos 15.1 (curtimento e outras preparações de couro) e 15.2 (artigos para viagem e artefatos de couro).",
+      "cesta_ncm": "soma das cestas das classes (84 NCMs, sem dupla contagem: cada NCM está em uma só classe). Couro cru, vestuário e cintos de couro, peles com pelo e calçados ficam fora.",
+      "comex_residual": false,
+      "nota_comex": "",
+      "sem_comex": false
+    },
+    {
+      "codigo": "152",
+      "componentes": [
+        "1521",
+        "1529"
+      ],
+      "cnae": "15.2",
+      "rotulo": "Artefatos - Total",
+      "rotulo_exec": "Artefatos - Total",
+      "rotulo_curto_codigo": "15.2",
+      "divisao": "15",
+      "divisao_inteira": false,
+      "descricao": "Grupo 15.2 da CNAE: artigos para viagem e artefatos diversos de couro (soma das classes 15.21 e 15.29), sem o curtimento.",
+      "cesta_ncm": "soma das cestas das classes 15.21 e 15.29 (20 NCMs, sem dupla contagem).",
+      "comex_residual": false,
+      "nota_comex": "",
+      "sem_comex": false
+    }
+  ],
+  "blocos_opcionais": {
+    "decom": null
+  },
+  "cestas_externas": {
+    "couro_cru": "Couros e peles em bruto",
+    "sinteticos": "Laminados sintéticos (tecidos revestidos de plástico)",
+    "maquinas": "Máquinas para couro e calçados"
+  }
+}

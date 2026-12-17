@@ -1,0 +1,99 @@
+{
+  "_leia_me": "Tudo que é específico do setor na aba Cadeia Produtiva. Para replicar para outro CNAE, troque os valores abaixo seguindo COMO_REPLICAR_CADEIA.md, rode extrair_cadeia.py e build_data.py. Códigos de 5 dígitos são produtos da TRU do IBGE; de 4 dígitos, atividades.",
+  "produto": "15001",
+  "atividade": "1500",
+  "nome": "Couro e artefatos",
+  "nome_produto": "calçados e artefatos de couro",
+  "descricao_produto": "Calçados e artefatos de couro",
+  "titulo": "Para onde vão o couro, os artefatos e os calçados",
+  "nota_insumos": "O IBGE não separa os insumos por produto, então o lado esquerdo usa a estrutura de custos da atividade 1500 (curtumes, artefatos de couro e calçados), proporcional à produção do produto.",
+  "nota_escopo": "Nas Contas Nacionais, o IBGE junta num produto só (15001) o couro curtido, os artefatos de couro (bolsas, malas, cintos) e os calçados, e numa atividade só (1500) os curtumes e as fábricas de artefatos e de calçados. O painel trata do couro e dos artefatos (CNAE 15.1 e 15.2); esta aba mostra a cadeia da atividade inteira, na qual os calçados têm o maior peso. As vendas para a própria atividade 1500 são, em boa parte, couro curtido que vira calçado, bolsa ou outro artefato.",
+  "_principais_clientes": "Usados na frase do topo: '<pct>% foram para <rotulo>'. Escolha pelos dados (python extrair_cadeia.py --sugerir).",
+  "principais_clientes": {
+    "cods": [
+      "1500"
+    ],
+    "rotulo": "a própria indústria de couro e calçados (couro curtido e partes que viram calçado, bolsa e outros artefatos); o grosso vai direto ao consumo das famílias e à exportação"
+  },
+  "_empregos_rais": "Opcional. Setores do painel (chaves de sectors no data.json) cuja RAIS entra no link 'Empregos formais'. Fica vazio: a atividade 1500 do IBGE também inclui calçados, e o número misturaria escopos diferentes.",
+  "empregos_rais": [],
+  "_cenario_demanda": "Simulador de cenários, aba de demanda: o grupo de clientes cuja demanda o usuário ajusta (cods = atividades compradoras da TRU) e as perguntas mostradas.",
+  "cenario_demanda": {
+    "clientes": {
+      "cods": [
+        "1500"
+      ],
+      "rotulo": "a própria cadeia de couro e calçados",
+      "pergunta": "Como fica a demanda das fábricas de calçados e artefatos, que compram o couro curtido, até 2030?"
+    },
+    "familias": {
+      "pergunta": "E o consumo das famílias (o destino de quase três quartos de calçados, bolsas e artefatos)?"
+    },
+    "nota_pesos": "para todo o produto 15001 das Contas Nacionais (calçados e artefatos de couro, inclusive o couro curtido vendido dentro da própria atividade); servem como aproximação para o segmento"
+  },
+  "_elos": "Botões acima do diagrama, em ordem da cadeia. centro = código da atividade que o botão abre; \"produto\" abre o produto acima. rotulo é opcional.",
+  "elos": [
+    {
+      "itens": [
+        {
+          "label": "Frigoríficos (couro cru)",
+          "centro": "1091"
+        }
+      ]
+    },
+    {
+      "itens": [
+        {
+          "label": "Têxteis",
+          "centro": "1300"
+        },
+        {
+          "label": "Resinas e químicos",
+          "centro": "2091"
+        },
+        {
+          "label": "Borracha e plástico",
+          "centro": "2200"
+        }
+      ]
+    },
+    {
+      "itens": [
+        {
+          "label": "Couro, artefatos e calçados",
+          "centro": "produto"
+        }
+      ]
+    },
+    {
+      "rotulo": "cliente direto (indústria)",
+      "itens": [
+        {
+          "label": "Couro e calçados",
+          "centro": "1500"
+        }
+      ]
+    }
+  ],
+  "_grupos_cor": "Compradores com cor própria no diagrama (os demais ficam cinza). cor = um dos tokens --series-1 a --series-8 de css/style.css.",
+  "grupos_cor": [
+    {
+      "cods": [
+        "1500"
+      ],
+      "cor": "series-1"
+    },
+    {
+      "cods": [
+        "1700"
+      ],
+      "cor": "series-3"
+    },
+    {
+      "cods": [
+        "3180"
+      ],
+      "cor": "series-7"
+    }
+  ]
+}
