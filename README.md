@@ -144,4 +144,5 @@ Abre em `http://localhost:8798`.
 ## Publicação (GitHub Pages)
 
 `.github/workflows/build.yml` roda os testes, regenera `data/` e publica o site
-a cada push na branch `main`. Ainda não há repositório no GitHub para este painel.
+a cada push na branch `main`. Endereço:
+https://pedroazevedofiesp.github.io/dashboard-couro/ (versão preliminar, no ar desde 17/12/2026).
